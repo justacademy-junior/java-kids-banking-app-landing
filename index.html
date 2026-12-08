@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Java for Beginners: Create Your First Banking Application</title>
+<meta name="description" content="A fun, interactive guide for kids and parents to create a first banking application using Core Java.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#24184a;--sky:#bfeaff;--sun:#ffd43b;--berry:#e8457c;--mint:#43d6a0;--grape:#6c4cf1;--paper:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:500 18px/1.65 Nunito,sans-serif;color:var(--ink);background:var(--sky)}
+h1,h2,h3,.logo{font-family:'Baloo 2',cursive;line-height:1.15}
+a{color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:4px solid var(--grape);outline-offset:3px}
+.wrap{width:min(1100px,92%);margin:auto}
+header{background:var(--ink);color:#fff;border-bottom:8px solid var(--sun)}
+nav{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;padding:14px 0}
+.logo{font-size:1.6rem;text-decoration:none}
+nav div{display:flex;flex-wrap:wrap;gap:18px;font-weight:800}
+.btn{display:inline-block;border:3px solid var(--ink);border-radius:50px;padding:11px 24px;font:800 1rem Nunito,sans-serif;background:var(--sun);color:var(--ink);text-decoration:none;box-shadow:0 5px 0 var(--ink);cursor:pointer}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.pink{background:var(--berry);color:#fff}.green{background:var(--mint)}.white{background:#fff}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:56px 0}
+h1{font-size:clamp(2.2rem,5vw,3.8rem);margin-bottom:18px}
+.row{display:flex;flex-wrap:wrap;gap:14px;margin-top:24px}
+.atm{background:var(--grape);border:5px solid var(--ink);border-radius:120px 120px 28px 28px;padding:26px;text-align:center;color:#fff;box-shadow:12px 12px 0 var(--ink)}
+.pig{font-size:6rem;line-height:1.2;display:inline-block}
+.pig.jump{animation:jump .5s}.pig.no{animation:no .5s}
+@keyframes jump{50%{transform:translateY(-24px) scale(1.15)}}
+@keyframes no{25%{transform:rotate(-20deg)}75%{transform:rotate(20deg)}}
+.screen{background:var(--ink);border-radius:16px;padding:14px;margin:12px 0}
+.screen b{font:800 2.6rem 'Baloo 2';color:var(--sun);display:block}
+input{width:100%;padding:12px;border-radius:12px;border:3px solid var(--ink);font:800 1.1rem Nunito;text-align:center;margin-bottom:16px}
+.atm .row{justify-content:center;margin-top:0}
+section{padding:54px 0}
+h2{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:24px}
+.flip{border:4px solid var(--ink);border-radius:24px 24px 60px 24px;padding:24px;min-height:210px;text-align:left;font:500 1rem/1.6 Nunito;color:var(--ink);cursor:pointer;background:var(--paper);transition:transform .3s}
+.flip strong{display:block;font:800 1.5rem 'Baloo 2';margin:8px 0}
+.flip i{font-style:normal;font-size:2.6rem}
+.flip .back{display:none}.flip.on{background:var(--sun);transform:rotate(-2deg)}.flip.on .back{display:block}.flip.on .front{display:none}
+.band{background:var(--ink);color:#fff}
+.quest{list-style:none;counter-reset:q;max-width:760px}
+.quest li{counter-increment:q;display:flex;gap:16px;margin-bottom:14px;background:#fff;color:var(--ink);padding:14px 18px;border-radius:18px;align-items:center}
+.quest li::before{content:counter(q);flex:0 0 44px;height:44px;border-radius:50%;background:var(--mint);display:grid;place-items:center;font:800 1.3rem 'Baloo 2'}
+.link{display:flex;flex-direction:column;justify-content:space-between;gap:20px;padding:26px;border:4px solid var(--ink);border-radius:26px;background:#fff;box-shadow:8px 8px 0 var(--ink)}
+.link h3{font-size:1.5rem}
+.link .btn{align-self:flex-start}
+footer{background:var(--ink);color:#fff;border-top:12px dotted var(--sun);padding:44px 0 24px}
+footer a{display:block;margin:6px 0}
+@media(max-width:800px){.hero{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><nav class="wrap">
+<a class="logo" href="#top">🐷 Code Piggy Bank</a>
+<div><a href="#powers">Bank powers</a><a href="#quest">Quest</a><a href="#explore">Explore</a><a href="https://justacademyjunior.com/contact" target="_blank" rel="noopener">Contact</a></div>
+</nav></header>
+
+<main id="top">
+<div class="wrap hero">
+<div>
+<h1>Java for Beginners: How to Create Your First Banking Application Using Core Java</h1>
+<p>Be the bank manager! Feed the piggy, try to take out too much and discover the rules every banking program needs.</p>
+<div class="row">
+<a class="btn pink" href="https://justacademyjunior.com/free-demo" target="_blank" rel="noopener">Book a free demo</a>
+<a class="btn white" href="https://justacademyjunior.com/courses/java-programming" target="_blank" rel="noopener">See the Java course</a>
+</div>
+</div>
+<div class="atm">
+<div class="pig" id="pig" aria-hidden="true">🐷</div>
+<div class="screen" aria-live="polite">Pretend balance<b id="bal">₹100</b><span id="msg">Type an amount and press a button.</span></div>
+<label for="amt">Amount in play money</label>
+<input id="amt" type="number" min="1" value="50">
+<div class="row"><button class="btn green" id="dep">Deposit</button><button class="btn" id="wit">Withdraw</button></div>
+</div>
+</div>
+
+<section id="powers" class="wrap">
+<h2>Tap a card to unlock a bank power</h2>
+<div class="grid">
+<button class="flip" aria-pressed="false"><i>🔒</i><span class="front"><strong>Encapsulation</strong>Who may change the balance?</span><span class="back"><strong>Locked drawer</strong>The balance stays private. Only deposit and withdraw can change it.</span></button>
+<button class="flip" aria-pressed="false"><i>👨‍👧</i><span class="front"><strong>Inheritance</strong>Do we write every account again?</span><span class="back"><strong>Family features</strong>A savings account reuses a basic account and adds interest.</span></button>
+<button class="flip" aria-pressed="false"><i>🎭</i><span class="front"><strong>Polymorphism</strong>Can one question get new answers?</span><span class="back"><strong>Many replies</strong>Each account type describes itself in its own way.</span></button>
+<button class="flip" aria-pressed="false"><i>🎁</i><span class="front"><strong>Abstraction</strong>Must users see everything?</span><span class="back"><strong>Simple buttons</strong>You press withdraw. The checks happen inside.</span></button>
+</div>
+</section>
+
+<section id="quest" class="band"><div class="wrap">
+<h2>Your five step banking quest</h2>
+<ol class="quest">
+<li>Create an account with a name, number and zero balance.</li>
+<li>Add a deposit rule: the amount must be more than zero.</li>
+<li>Add a withdraw rule: never take more than the balance.</li>
+<li>Keep many accounts together in one bank.</li>
+<li>Build a menu, then test it like a tricky customer.</li>
+</ol>
+</div></section>
+
+<section id="explore" class="wrap">
+<h2>Choose your next adventure</h2>
+<div class="grid">
+<article class="link"><h3>📖 Read the full guide</h3><p>Follow the banking project from the first idea to testing.</p><a class="btn" href="https://justacademyjunior.com/blog/java-for-beginners-how-to-create-your-first-banking-application-using-core-java" target="_blank" rel="noopener">Read the blog</a></article>
+<article class="link"><h3>☕ Learn Java</h3><p>Continue with guided Java programming lessons.</p><a class="btn green" href="https://justacademyjunior.com/courses/java-programming" target="_blank" rel="noopener">View Java course</a></article>
+<article class="link"><h3>🚀 All programs</h3><p>Find the learning path that matches your child's interests.</p><a class="btn pink" href="https://justacademyjunior.com/programs" target="_blank" rel="noopener">Browse programs</a></article>
+<article class="link"><h3>🎈 Try a class</h3><p>See how your young coder enjoys a session.</p><a class="btn" href="https://justacademyjunior.com/free-demo" target="_blank" rel="noopener">Book free demo</a></article>
+<article class="link"><h3>🌐 For older learners</h3><p>Explore JavaScript for interactive web pages.</p><a class="btn green" href="https://www.justacademy.co/course-detail/mumbai/javascript-training-in-mumbai" target="_blank" rel="noopener">JavaScript training in Mumbai</a></article>
+<article class="link"><h3>💌 Ready to join?</h3><p>Ask the team about the right next step.</p><a class="btn pink" href="https://justacademyjunior.com/contact" target="_blank" rel="noopener">Enroll now</a></article>
+</div>
+</section>
+</main>
+
+<footer><div class="wrap">
+<div class="grid">
+<div><h3>🐷 Code Piggy Bank</h3><p>Small rules, big ideas. This page uses play money only.</p></div>
+<div><h3>Learn</h3>
+<a href="https://justacademyjunior.com/blog/java-for-beginners-how-to-create-your-first-banking-application-using-core-java">Banking app blog</a>
+<a href="https://justacademyjunior.com/courses/java-programming">Java course</a>
+<a href="https://www.justacademy.co/course-detail/mumbai/javascript-training-in-mumbai">JavaScript training</a></div>
+<div><h3>Join</h3>
+<a href="https://justacademyjunior.com/free-demo">Free demo</a>
+<a href="https://justacademyjunior.com/programs">Programs</a>
+<a href="https://justacademyjunior.com/contact">Contact</a></div>
+</div>
+</div></footer>
+
+<script>
+let balance = 100;
+const $ = id => document.getElementById(id);
+function act(isDeposit) {
+  const n = Number($('amt').value);
+  let ok = false, text;
+  if (!Number.isInteger(n) || n <= 0) text = 'Use a whole number above zero.';
+  else if (!isDeposit && n > balance) text = 'Oops! Not enough money. The rule says no.';
+  else if (isDeposit && balance + n > 1000000) text = 'The piggy is full. Try a smaller amount.';
+  else { ok = true; balance += isDeposit ? n : -n; text = isDeposit ? 'Yum! Money saved.' : 'Here is your play money.'; }
+  $('bal').textContent = '₹' + balance;
+  $('msg').textContent = text;
+  const pig = $('pig');
+  pig.className = 'pig';
+  void pig.offsetWidth;
+  pig.classList.add(ok ? 'jump' : 'no');
+}
+$('dep').onclick = () => act(true);
+$('wit').onclick = () => act(false);
+document.querySelectorAll('.flip').forEach(card => card.onclick = () =>
+  card.setAttribute('aria-pressed', card.classList.toggle('on')));
+</script>
+</body>
+</html>
